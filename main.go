@@ -53,6 +53,8 @@ func run(args []string) error {
 		return cmdRemove(rest)
 	case "start":
 		return cmdStart(rest)
+	case "up":
+		return cmdUp(rest)
 	case "stop":
 		return cmdStop(rest)
 	case "restart":
@@ -82,6 +84,7 @@ Usage:
   wako add [-r] <name> <command>          Register a service (remembers the current directory)
   wako remove <name>                      Remove a service
   wako start [-d] [-n <run name>] <name>  Start a service
+  wako up <name> [<name>...]              Start services in the background
   wako stop [--all] [run name]            Stop a running service, or all of them
   wako restart [-d] [-n <run name>] <name>  Restart a service with its current command
   wako resume <run name>                  Attach to a running service (Ctrl+C detaches)
@@ -93,6 +96,8 @@ Usage:
 Starting services:
   Without -d, wako stays attached: you see the output and Ctrl+C stops the service.
   With -d, the service keeps running in the background after wako exits.
+  wako up always starts the listed services in the background and only accepts
+  registered service names.
   Every run gets a name: the service name, or <service>-1, <service>-2, ... when it
   is taken. Use -n to choose your own.
 
@@ -102,6 +107,7 @@ Examples:
   wako start web                 # foreground run named "web"
   wako start -d web              # background run named "web" (or "web-1" if taken)
   wako start -d -n web2 web      # background run named "web2"
+  wako up web api                # start both in the background
   wako resume web-1              # attach; Ctrl+C detaches without stopping it
   wako restart web               # stop "web" and start it again
   wako stop web-1                # stop the run named "web-1"

@@ -20,6 +20,8 @@ wako: "web" running as "web": pnpm dev (in /Users/you/code/web)
 
 - **One command to start anything** — wako remembers the command and the
   working directory, so you never `cd` around again.
+- **Start several services together** — `wako up web api` brings up a group
+  of registered services in the background.
 - **Foreground or background** — stay attached to the output, or detach and
   let the service keep running.
 - **Attach and detach at any time** — `wako resume` reattaches to a running
@@ -103,6 +105,17 @@ wako resume web
 
 `Ctrl+C` while resuming detaches without stopping the service.
 
+### Start several services
+
+`wako up` starts one or more registered services in the background. It only
+accepts service names; background mode is always implied, so there is no `-d`
+flag.
+
+```sh
+wako up web api
+wako stop --all
+```
+
 ### Run the same service more than once
 
 Each run gets a unique name: the service name, or `<service>-1`,
@@ -141,6 +154,7 @@ wako list -a   # also show commands and directories
 | `wako add [-r] <name> <command>` | Register a service (remembers the current directory) |
 | `wako remove <name>` | Remove a service (`rm`) |
 | `wako start [-d] [-n <run name>] <name>` | Start a service |
+| `wako up <name> [<name>...]` | Start services in the background |
 | `wako stop [--all] [run name]` | Stop a running service, or all of them |
 | `wako restart [-d] [-n <run name>] <name>` | Restart a service with its current command |
 | `wako resume <run name>` | Attach to a running service (`Ctrl+C` detaches) |

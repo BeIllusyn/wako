@@ -18,6 +18,7 @@ wako: "web" running as "web": pnpm dev (in /Users/you/code/web)
 ## 特性
 
 - **一条命令启动任何东西** —— wako 记住命令和工作目录，你不再需要到处 `cd`。
+- **一次启动多个服务** —— `wako up web api` 可以在后台启动一组已注册的服务。
 - **前台或后台** —— 保持接看输出，或者分离后让服务继续运行。
 - **随时接管与分离** —— `wako resume` 重新接管正在运行的服务；`Ctrl+C` 只分离、不停止服务。
 - **带名字的运行实例** —— 同一个服务可以运行多次，每个实例都会得到一个唯一的名字（`web`、`web-1`、`web-2`……），也可以用 `-n` 自己指定。
@@ -92,6 +93,15 @@ wako resume web
 
 在 resume 时按 `Ctrl+C` 只会分离，不会停止服务。
 
+### 一次启动多个服务
+
+`wako up` 会在后台启动一个或多个已注册的服务。它只接受服务名，并且固定使用后台模式，所以不需要也不接受 `-d`。
+
+```sh
+wako up web api
+wako stop --all
+```
+
 ### 多次运行同一个服务
 
 每个运行实例都会得到一个唯一的名字：服务名，或者在被占用时使用 `<服务名>-1`、`<服务名>-2`……也可以用 `-n` 自己指定：
@@ -128,6 +138,7 @@ wako list -a   # 同时显示命令和目录
 | `wako add [-r] <name> <command>` | 注册服务（记住当前目录） |
 | `wako remove <name>` | 删除服务（别名 `rm`） |
 | `wako start [-d] [-n <run name>] <name>` | 启动服务 |
+| `wako up <name> [<name>...]` | 在后台启动多个服务 |
 | `wako stop [--all] [run name]` | 停止某个运行实例，或停止全部 |
 | `wako restart [-d] [-n <run name>] <name>` | 用当前命令重启服务 |
 | `wako resume <run name>` | 接管正在运行的服务（`Ctrl+C` 分离） |
