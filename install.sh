@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install wako from GitHub Releases.
 #
-#   curl -fsSL https://raw.githubusercontent.com/liuenzuo666/wako/master/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/BeIllusyn/wako/master/install.sh | sh
 #
 # Environment variables:
 #   WAKO_VERSION  version to install, for example v1.0.0 (default: latest release)
@@ -9,7 +9,7 @@
 
 set -eu
 
-repo="liuenzuo666/wako"
+repo="BeIllusyn/wako"
 bin="wako"
 version="${WAKO_VERSION:-}"
 install_dir="${WAKO_INSTALL:-$HOME/.local/bin}"

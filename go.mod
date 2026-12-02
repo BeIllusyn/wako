@@ -1,4 +1,4 @@
-module github.com/liuenzuo666/wako
+module github.com/BeIllusyn/wako
 
 go 1.26.2
 
